@@ -1,0 +1,54 @@
+A01 | B1 | KU | MS | Which TWO numbers are irrational? | A √11; B −7/8; C 0.36; D π/2 | A,D | A non-square integer root and a nonzero rational multiple of π are irrational.
+A02 | C1 | KU | SC | Which expression is equivalent to 4(3x − 2) − 5x? | A 7x−8; B 7x−2; C 17x−8; D 7x+8 | A | Distribute then combine: 12x−8−5x=7x−8.
+A03 | D1 | AP | SC | A box plot has minimum 4, Q1=9, median 15, Q3=21 and maximum 28. What is its interquartile range? Render a labelled box plot on a 0–30 axis. | A 6; B 12; C 19; D 24 | B | 21−9=12.
+A04 | E1 | AP | KE | A rectangular courtyard measures 9 m by 12 m. A straight path joins opposite corners. What is the length of the path, in metres? | numeric | 15 | √(9²+12²)=15.
+A05 | C2 | AP | DD | This pseudocode calculates a result: SET total=8; REPEAT 4 TIMES: SET total=total+6; END REPEAT; DISPLAY total. Select the final output. | 14;24;32;56 | 32 | 8+4×6=32.
+A06 | B2 | KU | SC | For nonzero x, simplify (18x⁷)/(3x²). | A 6x⁵; B 6x⁹; C 15x⁵; D 6x³ | A | Divide coefficients, subtract exponents.
+A07 | F1 | AP | SC | A student deposits $600 into an account earning 4% simple interest per year. No money is added or withdrawn. How much is in the account after 3 years? | A $624; B $672; C $674.92; D $720 | B | 600+600×.04×3=672.
+A08 | C3 | AP | SC | A pottery studio charges a $14 booking fee and $6 for each item painted. Which equation gives total cost C for n items? | A C=14n+6; B C=20n; C C=6n+14; D C=6n−14 | C | Fixed cost 14, marginal cost 6.
+A09 | B3 | AP | KE | A printer produces 84 pages in 3.5 minutes at a constant rate. How many pages can it print in 6 minutes? | numeric | 144 | 84/3.5×6=144.
+A10 | C4 | AP | DD | A line contains (1,9), (3,17), (5,25). Complete y=mx+b. | m: 2,4,8; b: 1,5,9 | 4,5 | Rise/run=8/2=4; 9−4=5.
+A11 | D1 | TH | SC | A scatter plot contains (1,12),(2,15),(3,17),(4,21),(5,24),(6,26), where x is practice hours and y is score. Which conclusion is supported? Render the six points with labelled axes. | A Practice causes every score increase; B There is a positive association; C There is no association; D Scores decrease with practice | B | Upward association does not establish causation.
+A12 | E1 | KU | SC | A circle has radius 7 cm. Which expression gives its area? | A 14π; B 7π; C 49π; D 196π | C | Area=πr².
+A13 | C1 | AP | KE | Solve 3(2x−5)=27. | numeric | 7 | 6x=42.
+A14 | X B2 | KU | SC | Express 0.00072 in scientific notation. | A 7.2×10⁻⁴; B 7.2×10⁻⁵; C 72×10⁻⁴; D 7.2×10⁴ | A | Move decimal four places right.
+A15 | B3 | AP | SC | A hiker is 18 m below a reference elevation. She climbs 31 m, descends 14 m and climbs 9 m. What is her final elevation relative to the reference? | A −8 m; B +8 m; C +26 m; D +72 m | B | −18+31−14+9=8.
+A16 | C1 | KU | DR | Match each expression to its simplified equivalent. | slots: 3x+7x; 2(x−5); x(x+4). tiles: 10x; 2x−10; x²+4x; 2x−5; x²+4 | 10x;2x−10;x²+4x | Combine, distribute and multiply respectively.
+A17 | F1 | TH | SC | A $240 bicycle is discounted 25%. Sales tax of 13% applies to the discounted price. What is the final price? | A $180; B $203.40; C $211.20; D $235.20 | B | 240×.75×1.13=203.40.
+A18 | C3 | TH | KE | Rental A costs $18 plus $4 per hour. Rental B costs $6 plus $7 per hour. After how many hours do the costs match? | numeric | 4 | 18+4h=6+7h.
+A19 | D2 | AP | SC | A school wants to estimate the average daily travel time of all Grade 9 students. Which data collection plan is most appropriate? | A Ask only students living next door; B Ask a random sample from all Grade 9 classes; C Ask only teachers; D Ask only students who arrive late | B | A representative sample reduces selection bias.
+A20 | E1 | AP | KE | A cylinder has radius 5 cm and height 8 cm. Determine its volume to the nearest whole cubic centimetre. | numeric | 628 | π×25×8≈628.319.
+A21 | C4 | KU | SC | Which equation represents a horizontal line passing through (−3,8)? | A x=−3; B y=−3; C x=8; D y=8 | D | Horizontal lines have constant y.
+A22 | B2 | AP | SC | A microscope image represents a length of 3.2×10⁻⁴ m. What is the combined length of 500 such segments? | A 1.6×10⁻¹ m; B 1.6×10⁻² m; C 1.6×10⁻⁷ m; D 1.6×10² m | A | Multiply by 5×10².
+A23 | D1 | KU | DD | The ordered data are 2,4,6,8,10,12,14. Select the median and range. | median: 6,8,10; range: 8,12,14 | 8,12 | Fourth value is 8; 14−2=12.
+A24 | C4 | AP | MS | Which TWO points satisfy 2x+y=10? | A (2,6); B (3,5); C (4,2); D (0,5) | A,C | Substitution gives 10 for A and C.
+A25 | E1 | TH | SC | A circle diagram has centre O and circumference points A,B,C. C lies on the major arc AB. The minor central angle AOB is 136°. What is angle ACB? Render the corresponding diagram, not to scale. | A 44°; B 68°; C 136°; D 272° | B | Inscribed angle is half its intercepted central angle.
+A26 | F1 | AP | KE | Monthly take-home pay is $1,850. Rent $760, food $325, transportation $140, other expenses $195. How much remains for savings? | numeric dollars | 430 | 1850−760−325−140−195=430.
+A27 | X C2 | AP | SC | SET x=3; REPEAT 3 TIMES: SET x=2*x; END REPEAT; DISPLAY x. What is displayed? | A 9; B 12; C 18; D 24 | D | Three doublings give 24.
+B01 | B1 | KU | DR | Classify each number into exactly one group: rational or irrational. | tiles −5/6, √13, 0.04, π; groups rational, irrational | rational:−5/6,0.04; irrational:√13,π | Fractions and terminating decimals are rational.
+B02 | C1 | AP | SC | A rectangular banner has width x cm and length (x+9) cm. Its perimeter is 58 cm. What is x? | A 10; B 20; C 24.5; D 29 | A | 2x+2(x+9)=58 gives x=10.
+B03 | D1 | AP | SC | A line of best fit for a data set is y=2.5x+12. Estimate y when x=8, which is within the observed range. | A 20; B 22; C 32; D 40 | C | 2.5×8+12=32.
+B04 | E1 | AP | KE | A map uses scale 1:25,000. Two locations are 6 cm apart on the map. What is their actual distance in kilometres? | numeric | 1.5 | 150000 cm=1.5 km.
+B05 | C2 | TH | SC | A program calculates final cost after a 20% discount and 13% tax. Which pseudocode is correct? | A cost=price×0.8×1.13; B cost=price×0.2×1.13; C cost=price×(1−.2+.13); D cost=price×.8×.13 | A | Apply discount then tax to discounted price.
+B06 | B2 | KU | KE | Evaluate 2⁻⁴ as a decimal or fraction. | numeric | 0.0625 | 1/16=0.0625.
+B07 | F1 | AP | SC | An account earns 3% interest compounded annually on $1,000, with no deposits or withdrawals. What is its balance after two years? | A $1,030; B $1,060; C $1,060.90; D $1,090 | C | 1000×1.03²=1060.90.
+B08 | C3 | AP | DD | A water tank contains 90 L and drains 6 L per minute. Complete V=mt+b, for the time before it empties. | m: −90,−6,6; b: 6,15,90 | −6,90 | Negative rate and initial 90 L.
+B09 | B3 | AP | KE | A recipe for 8 servings needs 3/4 cup of oil. How many cups are needed for 20 servings? Give an exact decimal or fraction. | numeric | 1.875 | (3/4)×20/8=15/8.
+B10 | C4 | KU | SC | Which table represents a nonlinear relation? In each table x=0,1,2,3. | A y=2,5,8,11; B y=7,7,7,7; C y=1,4,9,16; D y=12,8,4,0 | C | First differences 3,5,7 are not constant.
+B11 | D2 | TH | SC | A model predicts ice-cream sales using daily temperature. It was fitted to summer temperatures from 18°C to 32°C. Which use is least reliable? | A Predict sales at 20°C; B Predict sales at 28°C; C Predict sales at −10°C; D Compare predictions at 22°C and 25°C | C | Far outside observed range; seasonal conditions may differ.
+B12 | E1 | KU | SC | Two parallel lines are cut by a transversal. One acute angle is 57°. What is the measure of an adjacent obtuse angle? Draw a labelled parallel-line diagram. | A 33°; B 57°; C 123°; D 147° | C | Supplementary angles sum to 180°.
+B13 | C1 | AP | MS | Which TWO equations have solution x=−2? | A 3x+7=1; B 4x−1=9; C 2(x+5)=6; D 5−x=3 | A,C | Substitute −2 in each equation.
+B14 | X D1 | KU | SC | What is the mean of 5,7,8,12? | A 7; B 7.5; C 8; D 9 | C | Sum 32 divided by 4.
+B15 | B3 | TH | SC | A jacket's price increases by 20%, then decreases by 20%. Compared with the original price, what is the final price? | A 4% lower; B unchanged; C 4% higher; D 20% lower | A | 1.2×.8=.96.
+B16 | C1 | AP | SC | Which expression represents the area of a rectangle with sides (x+3) and (x+5), where x>0? | A x²+8x+15; B x²+15; C 2x+8; D x²+8x+8 | A | Expand the product.
+B17 | F1 | TH | SC | Phone plan A costs $35 per month plus $0.10 per extra minute. Plan B costs $47 per month with no extra-minute charges. At 150 extra minutes, which plan is cheaper and by how much? | A A by $3; B B by $3; C A by $12; D B by $15 | B | A=50, B=47.
+B18 | C3 | AP | KE | A candle is 26 cm tall and burns at a constant rate of 1.5 cm per hour. How many hours does it take to reach a height of 8 cm? | numeric | 12 | (26−8)/1.5=12.
+B19 | D1 | AP | MS | A box plot has minimum 6, Q1=12, median=20, Q3=25, maximum=34. Which TWO statements are correct? | A IQR is 13; B Range is 22; C Median is 25; D Range is 28 | A,D | 25−12=13; 34−6=28.
+B20 | E1 | TH | SC | A closed rectangular box measures 8 cm by 5 cm by 4 cm. A second box has every dimension doubled. How many times as large is the surface area of the second box? | A 2; B 4; C 6; D 8 | B | Surface area scales by the square of the linear scale factor.
+B21 | C4 | AP | SC | A line y=−3x+2 is translated 5 units upward. Which equation represents the new line? | A y=−3x+7; B y=2x+2; C y=−3x−3; D y=−3(x+5)+2 | A | Increase intercept by 5.
+B22 | B3 | AP | SC | A cyclist travels 18 km in 45 minutes. At the same speed, how far does the cyclist travel in 1 hour 20 minutes? | A 24 km; B 30 km; C 32 km; D 36 km | C | 18/45×80=32.
+B23 | D2 | TH | SC | A cafeteria predicts meals needed each day from the number of students present. Which additional variable is most likely to improve predictions? | A Colour of cafeteria walls; B Number of students bringing lunch; C Width of the school entrance; D Number of classroom clocks | B | Directly affects demand for purchased meals.
+B24 | C4 | TH | DD | Two lines are y=2x+1 and y=−x+10. Select the coordinates of their intersection. Render a coordinate grid with both lines and integer ticks, x from 0 to 6, y from 0 to 13. | x:2,3,4,5; y:5,6,7,8 | 3,7 | 2x+1=−x+10 gives x=3,y=7.
+B25 | E1 | AP | KE | A triangular prism has a right-triangle base with perpendicular sides 6 cm and 8 cm. The prism is 15 cm long. Find its volume in cubic centimetres. | numeric | 360 | (6×8/2)×15=360.
+B26 | F1 | AP | SC | A worker earns $18.50 per hour for 16 hours. Deductions total $37. What is the take-home pay? | A $259; B $296; C $333; D $277.50 | A | 18.50×16−37=259.
+B27 | X E1 | AP | SC | A triangle has angles 42° and 68°. What is its third angle? | A 60°; B 70°; C 80°; D 110° | B | 180−42−68=70.
