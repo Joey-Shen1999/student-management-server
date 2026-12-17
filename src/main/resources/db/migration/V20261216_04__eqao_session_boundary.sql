@@ -1,0 +1,1 @@
+ALTER TABLE eqao_attempt ADD COLUMN session_b_pending BOOLEAN NOT NULL DEFAULT FALSE;
