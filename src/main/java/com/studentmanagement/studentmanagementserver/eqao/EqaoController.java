@@ -25,7 +25,7 @@ import static com.studentmanagement.studentmanagementserver.eqao.EqaoBank.map;
 @RestController
 @RequestMapping("/api/eqao")
 public class EqaoController {
-    private static final String TEACHER_ROSTER = " WHERE EXISTS (SELECT 1 FROM teachers t WHERE t.user_id=?"
+    private static final String TEACHER_STUDENT = "EXISTS (SELECT 1 FROM teachers t WHERE t.user_id=?"
             + " AND (s.teacher_id=t.id OR EXISTS (SELECT 1 FROM teacher_student ts"
             + " WHERE ts.teacher_id=t.id AND ts.student_id=s.id AND ts.status='ACTIVE')))";
     private final JdbcTemplate db;
@@ -49,16 +49,20 @@ public class EqaoController {
         if (user.getRole() == UserRole.STUDENT) {
             long id = student(user);
             return map("role", "STUDENT", "assignments", db.queryForList(
-                    "SELECT a.* FROM eqao_assignment a JOIN eqao_enrollment e ON a.id=e.assignment_id WHERE e.student_id=? AND a.archived_at IS NULL ORDER BY a.id DESC", id),
+                    "SELECT a.id,a.title,a.mode,a.minutes,a.public_exam_code FROM eqao_assignment a"
+                            + " LEFT JOIN eqao_enrollment e ON e.assignment_id=a.id AND e.student_id=?"
+                            + " WHERE a.archived_at IS NULL AND (a.public_exam_code IS NOT NULL OR e.student_id IS NOT NULL)"
+                            + " ORDER BY CASE WHEN a.public_exam_code IS NOT NULL THEN 0 ELSE 1 END,a.id DESC", id),
                     "attempts", db.queryForList("SELECT x.id,x.assignment_id,x.stage,x.source_attempt_id,x.finished_at"
                             + " FROM eqao_attempt x JOIN eqao_assignment a ON a.id=x.assignment_id"
                             + " WHERE x.student_id=? AND a.archived_at IS NULL ORDER BY x.id DESC", id));
         }
         teacher(user);
-        String scope = user.getRole() == UserRole.ADMIN ? "" : TEACHER_ROSTER;
+        String scope = user.getRole() == UserRole.ADMIN ? "" : " WHERE " + TEACHER_STUDENT;
         Object[] arguments = user.getRole() == UserRole.ADMIN ? new Object[0] : new Object[]{user.getId()};
         return map("role", user.getRole().name(), "assignments", db.queryForList(
-                "SELECT * FROM eqao_assignment WHERE teacher_user_id=? AND archived_at IS NULL ORDER BY id DESC", user.getId()),
+                "SELECT * FROM eqao_assignment WHERE archived_at IS NULL AND (teacher_user_id=? OR public_exam_code IS NOT NULL)"
+                        + " ORDER BY CASE WHEN public_exam_code IS NOT NULL THEN 0 ELSE 1 END,id DESC", user.getId()),
                 "students", db.queryForList("SELECT s.id,s.first_name,s.last_name FROM students s"
                         + scope + " ORDER BY s.last_name,s.first_name", arguments));
     }
@@ -89,7 +93,7 @@ public class EqaoController {
             if (user.getRole() == UserRole.ADMIN) {
                 if (!students.existsById(id)) throw error(HttpStatus.NOT_FOUND, "Student not found.");
             } else {
-                row("SELECT s.id FROM students s" + TEACHER_ROSTER + " AND s.id=?", user.getId(), id);
+                row("SELECT s.id FROM students s WHERE " + TEACHER_STUDENT + " AND s.id=?", user.getId(), id);
             }
             ids.add(id);
         }
@@ -103,8 +107,17 @@ public class EqaoController {
     @Transactional
     public Map<String, Object> start(@PathVariable long assignment, HttpServletRequest request) {
         long id = student(auth.requireAuthenticatedUser(request));
-        row("SELECT * FROM eqao_enrollment WHERE assignment_id=? AND student_id=? FOR UPDATE", assignment, id);
         Map<String, Object> settings = row("SELECT * FROM eqao_assignment WHERE id=? AND archived_at IS NULL", assignment);
+        if (settings.get("public_exam_code") != null) {
+            // Lock the student's row so simultaneous first visits create one enrollment.
+            row("SELECT id FROM students WHERE id=? FOR UPDATE", id);
+            Boolean enrolled = db.queryForObject("SELECT EXISTS (SELECT 1 FROM eqao_enrollment WHERE assignment_id=? AND student_id=?)",
+                    Boolean.class, assignment, id);
+            if (!Boolean.TRUE.equals(enrolled)) {
+                db.update("INSERT INTO eqao_enrollment(assignment_id,student_id) VALUES(?,?)", assignment, id);
+            }
+        }
+        row("SELECT * FROM eqao_enrollment WHERE assignment_id=? AND student_id=? FOR UPDATE", assignment, id);
         List<Map<String, Object>> active = db.queryForList("SELECT id FROM eqao_attempt WHERE assignment_id=? AND student_id=?"
                 + " AND source_attempt_id IS NULL AND finished_at IS NULL", assignment, id);
         if (!active.isEmpty()) return map("id", active.get(0).get("id"));
@@ -273,10 +286,14 @@ public class EqaoController {
 
     @GetMapping("/assignments/{assignment}/dashboard")
     public Map<String, Object> dashboard(@PathVariable long assignment, HttpServletRequest request) {
-        Map<String, Object> settings = ownedAssignment(assignment, request);
+        User user = auth.requireAuthenticatedUser(request);
+        Map<String, Object> settings = teacherAssignment(assignment, user);
+        boolean scoped = settings.get("public_exam_code") != null && user.getRole() != UserRole.ADMIN;
         List<Map<String, Object>> roster = db.queryForList("SELECT s.id,s.first_name,s.last_name FROM students s"
-                + " JOIN eqao_enrollment e ON s.id=e.student_id WHERE e.assignment_id=? ORDER BY s.last_name,s.first_name", assignment);
-        List<Map<String, Object>> attempts = db.queryForList("SELECT * FROM eqao_attempt WHERE assignment_id=? ORDER BY id DESC", assignment);
+                        + " JOIN eqao_enrollment e ON s.id=e.student_id WHERE e.assignment_id=?"
+                        + (scoped ? " AND " + TEACHER_STUDENT : "") + " ORDER BY s.last_name,s.first_name",
+                scoped ? new Object[]{assignment, user.getId()} : new Object[]{assignment});
+        List<Map<String, Object>> attempts = teacherAttempts(assignment, user, settings);
         Map<String, Map<String, Set<Long>>> selections = new LinkedHashMap<>();
         Map<String, List<Integer>> itemTimes = new LinkedHashMap<>();
         Map<String, Integer> missed = new LinkedHashMap<>();
@@ -326,7 +343,7 @@ public class EqaoController {
     @GetMapping("/teacher/attempts/{attempt}")
     public List<Map<String, Object>> report(@PathVariable long attempt, HttpServletRequest request) {
         Map<String, Object> state = teacherAttempt(attempt, request);
-        audit(state.get("teacher_user_id"), ((Number) state.get("assignment_id")).longValue(), attempt, "ATTEMPT_REPORT");
+        audit(state.get("viewer_id"), ((Number) state.get("assignment_id")).longValue(), attempt, "ATTEMPT_REPORT");
         return report(attempt);
     }
 
@@ -345,11 +362,20 @@ public class EqaoController {
     @GetMapping(value = "/assignments/{assignment}/export", produces = "text/csv;charset=UTF-8")
     public ResponseEntity<String> export(@PathVariable long assignment, @RequestParam(required = false) Long attempt,
                                          @RequestParam(defaultValue = "false") boolean incorrectOnly, HttpServletRequest request) {
-        Map<String, Object> settings = ownedAssignment(assignment, request);
-        if (attempt != null) row("SELECT id FROM eqao_attempt WHERE id=? AND assignment_id=?", attempt, assignment);
-        audit(settings.get("teacher_user_id"), assignment, attempt, "CSV_EXPORT");
-        List<Long> ids = attempt == null ? db.queryForList("SELECT id FROM eqao_attempt WHERE assignment_id=? ORDER BY id", Long.class, assignment)
-                : Collections.singletonList(attempt);
+        User user = auth.requireAuthenticatedUser(request);
+        Map<String, Object> settings = teacherAssignment(assignment, user);
+        List<Long> ids;
+        if (attempt == null) {
+            ids = teacherAttempts(assignment, user, settings).stream()
+                    .map(entry -> ((Number) entry.get("id")).longValue()).sorted().collect(Collectors.toList());
+        } else {
+            Map<String, Object> target = teacherAttempt(attempt, request);
+            if (((Number) target.get("assignment_id")).longValue() != assignment) {
+                throw error(HttpStatus.NOT_FOUND, "Attempt not found in this assessment.");
+            }
+            ids = Collections.singletonList(attempt);
+        }
+        audit(user.getId(), assignment, attempt, "CSV_EXPORT");
         List<String> fields = Arrays.asList("student_id", "exam_id", "attempt_id", "question_id", "question_version", "status",
                 "original_answer", "correct_answer", "time_spent_seconds", "submitted_at", "strand", "expectation", "possible_misconception", "explanation");
         StringBuilder csv = new StringBuilder(String.join(",", fields)).append("\r\n");
@@ -437,14 +463,27 @@ public class EqaoController {
     private Map<String, Object> teacherAttempt(long attempt, HttpServletRequest request) {
         User user = auth.requireAuthenticatedUser(request);
         teacher(user);
-        return row("SELECT x.*,a.teacher_user_id,a.archived_at FROM eqao_attempt x JOIN eqao_assignment a ON x.assignment_id=a.id WHERE x.id=? AND a.teacher_user_id=?",
-                attempt, user.getId());
+        boolean admin = user.getRole() == UserRole.ADMIN;
+        Map<String, Object> result = row("SELECT x.*,a.archived_at FROM eqao_attempt x"
+                        + " JOIN eqao_assignment a ON x.assignment_id=a.id JOIN students s ON s.id=x.student_id"
+                        + " WHERE x.id=? AND (a.teacher_user_id=? OR (a.public_exam_code IS NOT NULL"
+                        + (admin ? "" : " AND " + TEACHER_STUDENT) + "))",
+                admin ? new Object[]{attempt, user.getId()} : new Object[]{attempt, user.getId(), user.getId()});
+        result.put("viewer_id", user.getId());
+        return result;
     }
 
-    private Map<String, Object> ownedAssignment(long assignment, HttpServletRequest request) {
-        User user = auth.requireAuthenticatedUser(request);
+    private Map<String, Object> teacherAssignment(long assignment, User user) {
         teacher(user);
-        return row("SELECT * FROM eqao_assignment WHERE id=? AND teacher_user_id=?", assignment, user.getId());
+        return row("SELECT * FROM eqao_assignment WHERE id=? AND (teacher_user_id=? OR public_exam_code IS NOT NULL)",
+                assignment, user.getId());
+    }
+
+    private List<Map<String, Object>> teacherAttempts(long assignment, User user, Map<String, Object> settings) {
+        boolean scoped = settings.get("public_exam_code") != null && user.getRole() != UserRole.ADMIN;
+        return db.queryForList("SELECT x.* FROM eqao_attempt x JOIN students s ON s.id=x.student_id"
+                        + " WHERE x.assignment_id=?" + (scoped ? " AND " + TEACHER_STUDENT : "") + " ORDER BY x.id DESC",
+                scoped ? new Object[]{assignment, user.getId()} : new Object[]{assignment});
     }
 
     private Map<String, Object> itemRow(long attempt, String question) {
